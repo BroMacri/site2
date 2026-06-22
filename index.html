@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Scripts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --g:#00ff88;
+  --g2:rgba(0,255,136,0.22);
+  --g3:rgba(0,255,136,0.38);
+  --g4:rgba(0,255,136,0.13);
+}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'Inter',sans-serif;
+  background:#061410;
+  color:#e0ffe8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:none;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,136,0.10) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(0,255,136,0.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--g);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--g),0 0 24px rgba(0,255,136,0.5);mix-blend-mode:screen;}
+#curR{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,255,136,0.6);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;}
+#glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,0.13) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:1;}
+
+.wrap{
+  position:relative;z-index:2;
+  width:100%;max-width:500px;
+  padding:1.2rem 1.2rem;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+/* Logo */
+.logo-area{text-align:center;}
+.logo-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.35);
+  border-radius:50px;padding:5px 16px;margin-bottom:8px;
+  backdrop-filter:blur(12px);box-shadow:0 0 16px rgba(0,255,136,0.1);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:p 2s infinite;}
+@keyframes p{0%,100%{box-shadow:0 0 10px var(--g);}50%{box-shadow:0 0 22px var(--g),0 0 40px rgba(0,255,136,0.5);}}
+.badge-txt{font-size:10px;color:var(--g);letter-spacing:2.5px;text-transform:uppercase;font-weight:700;text-shadow:0 0 8px rgba(0,255,136,0.6);}
+h1{
+  font-size:clamp(2.4rem,8vw,3.6rem);font-weight:900;letter-spacing:-2px;line-height:1;
+  background:linear-gradient(135deg,#00ff88,#00e07a,#7fffcf);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(0,255,136,0.45));
+}
+.sub{color:rgba(255,255,255,0.55);font-size:0.8rem;margin-top:3px;}
+
+/* Card */
+.card{
+  background:rgba(0,255,136,0.07);
+  border:1px solid rgba(0,255,136,0.28);
+  border-radius:20px;
+  padding:1.4rem 1.5rem;
+  backdrop-filter:blur(20px);
+  position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(0,255,136,0.07), inset 0 0 40px rgba(0,255,136,0.03);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,136,0.8),transparent);
+}
+
+/* File row */
+.file-row{
+  display:flex;align-items:center;gap:11px;
+  padding:0.75rem 1rem;margin-bottom:1rem;
+  background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.22);
+  border-radius:12px;
+}
+.file-ico{font-size:20px;flex-shrink:0;}
+.file-name{font-weight:700;font-size:0.87rem;color:#fff;}
+.file-meta{font-size:9px;color:rgba(255,255,255,0.45);font-family:'JetBrains Mono',monospace;margin-top:2px;letter-spacing:.5px;}
+.free-badge{
+  margin-left:auto;background:rgba(0,255,136,0.2);border:1px solid rgba(0,255,136,0.45);
+  border-radius:7px;padding:3px 10px;font-size:9px;
+  color:var(--g);font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:1px;white-space:nowrap;
+  text-shadow:0 0 8px rgba(0,255,136,0.6);
+}
+
+/* Steps label */
+.steps-lbl{font-size:9px;letter-spacing:2px;color:rgba(0,255,136,0.7);text-transform:uppercase;font-weight:700;margin-bottom:8px;}
+
+/* Step row */
+.step{
+  display:flex;align-items:center;gap:12px;
+  padding:0.7rem 0.9rem;border-radius:12px;
+  border:1px solid transparent;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+  margin-bottom:6px;
+}
+.step.active{border-color:rgba(0,255,136,0.38);background:rgba(0,255,136,0.08);box-shadow:0 0 20px rgba(0,255,136,0.07);}
+.step.locked{border-color:rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);}
+.step-num{
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(0,255,136,0.15);border:1px solid rgba(0,255,136,0.45);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--g);flex-shrink:0;
+  font-family:'JetBrains Mono',monospace;transition:all .3s;
+  box-shadow:0 0 8px rgba(0,255,136,0.2);
+}
+.step-num.done{background:rgba(0,255,136,0.28);border-color:var(--g);box-shadow:0 0 16px rgba(0,255,136,0.45);}
+.step-lbl{font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.88);flex:1;}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:9px;font-size:0.78rem;font-weight:700;
+  cursor:pointer;border:none;text-decoration:none;transition:all .2s;
+  font-family:'Inter',sans-serif;white-space:nowrap;
+}
+.btn-g{background:rgba(0,255,136,0.18);border:1px solid rgba(0,255,136,0.5);color:var(--g);text-shadow:0 0 8px rgba(0,255,136,0.5);box-shadow:0 0 12px rgba(0,255,136,0.1);}
+.btn-g:hover{background:rgba(0,255,136,0.28);border-color:var(--g);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,255,136,0.25);}
+.btn-g:disabled{opacity:.25;cursor:not-allowed;transform:none !important;box-shadow:none !important;}
+.btn-dim{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.35);cursor:not-allowed;}
+
+/* Divider */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,136,0.25),transparent);margin:4px 0;}
+
+/* Timer row */
+.timer-row{
+  display:flex;align-items:center;gap:16px;
+  padding:0.8rem 1rem;
+}
+.ring-wrap{position:relative;width:72px;height:72px;flex-shrink:0;}
+#tsvg{width:72px;height:72px;transform:rotate(-90deg);}
+.t-track{fill:none;stroke:rgba(0,255,136,0.12);stroke-width:3.5;}
+.t-arc{fill:none;stroke:var(--g);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:188;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(0,255,136,0.8));}
+.t-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:var(--g);font-family:'JetBrains Mono',monospace;text-shadow:0 0 12px rgba(0,255,136,0.7);}
+.timer-right{flex:1;display:flex;flex-direction:column;gap:8px;}
+.t-lbl{font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:2px;text-transform:uppercase;}
+.btn-dl{
+  width:100%;justify-content:center;padding:11px 16px;font-size:0.88rem;
+  border-radius:12px;background:linear-gradient(135deg,rgba(0,255,136,0.18),rgba(0,204,106,0.12));
+  border:1px solid rgba(0,255,136,0.45);color:var(--g);font-weight:700;
+  text-shadow:0 0 8px rgba(0,255,136,0.5);
+}
+.btn-dl:not(:disabled):hover{border-color:var(--g);box-shadow:0 0 30px rgba(0,255,136,0.3),0 0 60px rgba(0,255,136,0.12);transform:translateY(-2px);}
+.btn-dl:disabled{opacity:.2;cursor:not-allowed;transform:none !important;box-shadow:none !important;}
+.prog-wrap{height:2px;background:rgba(0,255,136,0.1);border-radius:99px;overflow:hidden;}
+.prog-bar{height:100%;background:linear-gradient(90deg,#00cc6a,var(--g));width:0%;transition:width 1s linear;box-shadow:0 0 8px rgba(0,255,136,0.8);}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:rgba(3,14,8,0.95);border:1px solid rgba(0,255,136,0.55);
+  box-shadow:0 0 24px rgba(0,255,136,0.18);
+  backdrop-filter:blur(18px);border-radius:12px;padding:9px 20px;
+  font-size:12px;color:var(--g);font-weight:700;z-index:1000;
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;pointer-events:none;
+  text-shadow:0 0 8px rgba(0,255,136,0.6);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+.footer{text-align:center;font-size:9px;color:rgba(0,255,136,0.25);letter-spacing:1.5px;text-transform:uppercase;}
+
+@media(max-width:480px){
+  body{cursor:auto;}#cur,#curR{display:none;}
+  h1{font-size:2.4rem;}
+  .card{padding:1.1rem 1.1rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div id="glow"></div>
+
+<div class="wrap">
+
+  <div class="logo-area">
+    <div class="logo-badge"><div class="dot"></div><span class="badge-txt">Free Scripts</span></div>
+    <h1>Dark Scripts</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="card">
+    <div class="file-row">
+      <div class="file-ico">📦</div>
+      <div>
+        <div class="file-name" id="fname">script.zip</div>
+        <div class="file-meta">SECURE · VERIFIED · FREE</div>
+      </div>
+      <div class="free-badge">FREE</div>
+    </div>
+
+    <div class="steps-lbl" id="slbl"></div>
+
+    <div class="step active" id="row1">
+      <div class="step-num" id="n1">1</div>
+      <div class="step-lbl" id="lbl1"></div>
+      <button class="btn btn-g" id="btn1" onclick="doS1()"><span>🔔</span> <span id="b1t"></span></button>
+    </div>
+
+    <div class="step locked" id="row2">
+      <div class="step-num" id="n2">2</div>
+      <div class="step-lbl" id="lbl2"></div>
+      <button class="btn btn-dim" id="btn2" onclick="doS2()" disabled><span>📢</span> <span id="b2t"></span></button>
+    </div>
+
+    <div class="div"></div>
+
+    <div class="timer-row">
+      <div class="ring-wrap">
+        <svg id="tsvg" viewBox="0 0 72 72">
+          <circle class="t-track" cx="36" cy="36" r="30"/>
+          <circle class="t-arc" id="arc" cx="36" cy="36" r="30"/>
+        </svg>
+        <div class="t-num" id="tnum">30</div>
+      </div>
+      <div class="timer-right">
+        <div class="t-lbl" id="tlbl"></div>
+        <button class="btn btn-dl" id="btndl" disabled onclick="doDl()">⬇ <span id="dlt"></span></button>
+        <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Dark Scripts · All files verified · Free</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+//  НАСТРОЙКИ — редактируй здесь
+// ═══════════════════════════════════════
+const FILE_URL     = 'https://example.com/yourfile.zip';  // ссылка на файл
+const FILE_NAME    = 'script.zip';                         // имя файла
+const NOTIF_URL    = 'https://example.com/notifications'; // ссылка кнопки 1
+const CHANNEL_URL  = 'https://t.me/yourchannel';          // ссылка кнопки 2
+const TIMER_SEC    = 30;                                   // секунды таймера
+// ═══════════════════════════════════════
+
+(function(){
+  // Cursor
+  const c=document.getElementById('cur'),r=document.getElementById('curR'),g=document.getElementById('glow');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    c.style.left=mx+'px';c.style.top=my+'px';
+    g.style.left=mx+'px';g.style.top=my+'px';
+  });
+  (function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('button,.btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{c.style.width='16px';c.style.height='16px';r.style.width='46px';r.style.height='46px';r.style.borderColor='rgba(0,255,136,.65)';});
+    el.addEventListener('mouseleave',()=>{c.style.width='10px';c.style.height='10px';r.style.width='32px';r.style.height='32px';r.style.borderColor='rgba(0,255,136,.35)';});
+  });
+
+  // Lang
+  const CIS=/^(ru|uk|be|kk|az|uz|hy|ka|tg|tk|ky)\b/.test((navigator.language||'').toLowerCase());
+  const T={
+    sub:  CIS?'Получи файл бесплатно':'Get the file for free',
+    slbl: CIS?'Выполни шаги':'Complete steps',
+    l1:   CIS?'Перейди и разреши уведомления':'Go and allow notifications',
+    l2:   CIS?'Подпишись на канал':'Subscribe to channel',
+    b1:   CIS?'Перейти':'Go & Allow',
+    b2:   CIS?'Подписаться':'Subscribe',
+    tw:   CIS?'Ожидание шагов...':'Waiting for steps...',
+    tc:   CIS?'Подождите...':'Please wait...',
+    tr:   CIS?'Готово!':'Ready!',
+    dl:   CIS?'Скачать':'Download',
+    t1:   CIS?'✓ Шаг 1 выполнен!':'✓ Step 1 complete!',
+    t2:   CIS?'✓ Шаг 2! Таймер запущен.':'✓ Step 2! Timer started.',
+    td:   CIS?'⬇ Скачивание...':'⬇ Downloading...',
+  };
+
+  document.getElementById('fname').textContent=FILE_NAME;
+  document.getElementById('sub').textContent=T.sub;
+  document.getElementById('slbl').textContent=T.slbl;
+  document.getElementById('lbl1').textContent=T.l1;
+  document.getElementById('lbl2').textContent=T.l2;
+  document.getElementById('b1t').textContent=T.b1;
+  document.getElementById('b2t').textContent=T.b2;
+  document.getElementById('tlbl').textContent=T.tw;
+  document.getElementById('dlt').textContent=T.dl;
+
+  // Steps
+  let s1=false,s2=false,timerOn=false;
+
+  window.doS1=function(){
+    window.open(NOTIF_URL,'_blank');
+    s1=true;
+    document.getElementById('n1').classList.add('done');
+    document.getElementById('n1').textContent='✓';
+    document.getElementById('btn1').disabled=true;
+    document.getElementById('row1').classList.remove('active');
+    toast(T.t1);
+    // 10s cooldown before step 2 unlocks
+    let cd=10;
+    const b2=document.getElementById('btn2');
+    const b2t=document.getElementById('b2t');
+    b2t.textContent=T.b2+' ('+cd+'s)';
+    document.getElementById('row2').className='step locked';
+    const iv=setInterval(()=>{
+      cd--;
+      if(cd>0){b2t.textContent=T.b2+' ('+cd+'s)';}
+      else{
+        clearInterval(iv);
+        b2.disabled=false;
+        b2.className='btn btn-g';
+        b2t.textContent=T.b2;
+        document.getElementById('row2').className='step active';
+      }
+    },1000);
+  };
+
+  window.doS2=function(){
+    if(!s1)return;
+    window.open(CHANNEL_URL,'_blank');
+    s2=true;
+    document.getElementById('n2').classList.add('done');
+    document.getElementById('n2').textContent='✓';
+    document.getElementById('btn2').disabled=true;
+    document.getElementById('row2').classList.remove('active');
+    toast(T.t2);
+    startTimer();
+  };
+
+  // Timer
+  let left=TIMER_SEC;
+  function startTimer(){
+    if(timerOn)return; timerOn=true;
+    document.getElementById('tlbl').textContent=T.tc;
+    const arc=document.getElementById('arc');
+    const num=document.getElementById('tnum');
+    const prog=document.getElementById('prog');
+    const C=2*Math.PI*30;
+    arc.style.strokeDasharray=C;
+    const iv=setInterval(()=>{
+      left--;
+      num.textContent=left>0?left:'✓';
+      arc.style.strokeDashoffset=C*(left/TIMER_SEC);
+      prog.style.width=((TIMER_SEC-left)/TIMER_SEC*100)+'%';
+      if(left<=0){
+        clearInterval(iv);
+        document.getElementById('tlbl').textContent=T.tr;
+        document.getElementById('btndl').disabled=false;
+      }
+    },1000);
+  }
+
+  window.doDl=function(){
+    toast(T.td);
+    const a=document.createElement('a');
+    a.href=FILE_URL;a.download=FILE_NAME;a.target='_blank';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  };
+
+  // Toast
+  let tt;
+  function toast(msg){
+    const el=document.getElementById('toast');
+    el.textContent=msg;el.classList.add('show');
+    clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600);
+  }
+})();
+</script>
+</body>
+</html>
